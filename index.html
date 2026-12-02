@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pairadise Resort | Peaceful Bungalows in Pai, Thailand</title>
+  <meta name="description" content="Quiet, natural bungalows in Pai, Thailand, surrounded by water, mountains, and garden calm. Just a 10-15 minute walk from Pai walking street. Check rooms and book your stay." />
+
+  <!-- ============================================================
+       REPLACE: Favicon lives at assets/pairadise-logo.png
+       ============================================================ -->
+  <link rel="icon" type="image/png" href="assets/pairadise-logo.png" />
+
+  <!-- Google Fonts: Playfair Display (headings), Spectral (body), Montserrat (UI), Dancing Script (header nav accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ============================================================
+       Layout rules for the Book Now card + search widget.
+       These are new components not covered by styles.css, so they're
+       inlined here. Feel free to move these into styles.css instead.
+       ============================================================ -->
+  <style>
+    /* ============================================================
+       HEADER REDESIGN: styled after schindlerhof.de/en's floating
+       nav bar: a white rounded card that floats above the hero
+       image with a small gap from the top edge, and stays pinned
+       while scrolling.
+       ============================================================ */
+    :root {
+      --header-h: 92px;
+      --header-gap: 16px;
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 78px; --header-gap: 12px; }
+    }
+
+    body {
+      padding-top: calc(var(--header-h) + var(--header-gap));
+    }
+
+    .site-header {
+      position: fixed;
+      top: var(--header-gap);
+      left: var(--header-gap);
+      right: var(--header-gap);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 32px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 52px;
+      width: auto;
+    }
+    @media (max-width: 640px) {
+      .brand-logo { height: 42px; }
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .nav-list a {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #2b2b2b;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-list a:hover {
+      color: #9c7c46;
+    }
+
+    .header-cta {
+      background: #1c1c1c !important;
+      color: #fff !important;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: none;
+    }
+    .header-cta:hover {
+      background: #3a3a3a !important;
+    }
+
+    .menu-toggle .menu-bar {
+      background: #2b2b2b;
+    }
+
+    /* Location pin icon next to the "Pai · Mae Hong Son · Thailand"
+       eyebrow, kept as a separate element rather than inside the text. */
+    .hero-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .hero-location-icon {
+      display: inline-flex;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .hero-location-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    .hero-location .hero-eyebrow {
+      margin-bottom: 0;
+    }
+
+    /* Hero: pull the photo up behind the fixed header so it peeks
+       through the gap and rounded corners, same effect as the
+       reference site, while keeping hero text safely below the
+       header height. */
+    .hero {
+      margin-top: calc(-1 * (var(--header-h) + var(--header-gap)));
+      padding-top: calc(var(--header-h) + var(--header-gap));
+    }
+  </style>
+
+  <style>
+    /* ============================================================
+       ROOM PHOTO GALLERY
+       Desktop (>900px): a hover-activated horizontal ticker showing
+       4 photos at a time out of 8, scrolling seamlessly while
+       hovered and freezing when the mouse leaves. Built by duplicating
+       the 8 photos once (marked with .room-photo-dup, aria-hidden) so
+       the loop from image 8 back to image 1 is seamless.
+       Mobile/tablet (<=900px): reverts to the original static grid,
+       with the duplicated photos hidden and the animation disabled.
+       ============================================================ */
+    .room-photo-ticker {
+      overflow: hidden;
+      margin: 32px 0 40px;
+    }
+    .room-photo-track {
+      display: flex;
+      gap: 12px;
+      width: max-content;
+      animation: room-photo-scroll 12s linear infinite;
+      animation-play-state: paused;
+    }
+    .room-photo-ticker:hover .room-photo-track {
+      animation-play-state: running;
+    }
+    .room-photo {
+      flex: 0 0 auto;
+      width: 250px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+    @keyframes room-photo-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 900px) {
+      .room-photo-track {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: auto;
+        gap: 12px;
+        animation: none;
+      }
+      .room-photo { flex: initial; width: 100%; }
+      .room-photo-dup { display: none; }
+    }
+    @media (max-width: 600px) {
+      .room-photo-track { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    }
+
+    .review-stars {
+      color: #c9a05c;
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .review-source-link {
+      text-align: center;
+      margin-top: 28px;
+    }
+    .review-source-link a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #8a7550;
+    }
+    .review-source-link a:hover {
+      text-decoration: underline;
+    }
+
+    .booking-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 40px;
+    }
+
+    .booking-cta-text {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .booking-cta-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0 0 14px;
+    }
+    .booking-cta-text p {
+      font-family: 'Spectral', serif;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: #5a5a5a;
+      margin: 0;
+    }
+
+    .search-widget-title-wrap {
+      width: 100%;
+      max-width: 620px;
+      margin: 32px 0 20px;
+      padding-top: 28px;
+      border-top: 1px solid #e6e0d4;
+      display: flex;
+      justify-content: center;
+    }
+    .search-widget-title {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      background: #FD8139;
+      padding: 14px 30px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(253,129,57,0.35);
+      margin: 0;
+    }
+
+    .search-widget {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #e6e0d4;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 150px;
+      text-align: left;
+    }
+    .search-field-guests {
+      flex: 0 1 100px;
+    }
+    .search-field label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+    }
+    .search-field input {
+      padding: 11px 12px;
+      border: 1px solid #d7d0c0;
+      border-radius: 8px;
+      background: #fff;
+      font: inherit;
+      font-size: 0.95rem;
+      color: #333;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .search-field input:focus {
+      outline: none;
+      border-color: #8a7550;
+      box-shadow: 0 0 0 3px rgba(138, 117, 80, 0.15);
+    }
+    .search-submit {
+      flex: 1 1 100%;
+      max-width: 200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 601px) {
+      .search-submit {
+        flex: 0 0 auto;
+        margin: 0;
+      }
+    }
+    @media (max-width: 600px) {
+      .booking-cta { padding: 32px 20px; }
+      .search-widget { padding: 20px; }
+    }
+  </style>
+  <!-- ============================================================
+       STRUCTURED DATA (JSON-LD)
+       Purely for search engines and AI systems, no visual footprint.
+       Schema.org "Resort" (a LodgingBusiness subtype). REPLACE:
+       priceRange below with real nightly rates once available,
+       currently left as a placeholder on purpose rather than guessed.
+       ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Resort",
+    "name": "Pairadise Resort",
+    "alternateName": "Pairadise",
+    "description": "A quiet, garden-and-pond bungalow resort in Pai, Mae Hong Son, Thailand, a 10-15 minute walk from Pai's walking street, cafes, and night market. Private bungalows with air conditioning, private bathrooms, and free high-speed WiFi, alongside a natural spring-fed swimming pool, a herbal steam sauna, and an on-site restaurant.",
+    "url": "https://pairadise-resort.github.io/pairadise-website/index.html",
+    "image": [
+      "https://pairadise-resort.github.io/pairadise-website/assets/hero.jpg",
+      "https://pairadise-resort.github.io/pairadise-website/assets/pairadise-logo.png"
+    ],
+    "logo": "https://pairadise-resort.github.io/pairadise-website/assets/pairadise-logo.png",
+    "telephone": "+66-83-875-5379",
+    "email": "management.pairadise@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "98 Moo 1, Baan Mae Yen",
+      "addressLocality": "Pai",
+      "addressRegion": "Mae Hong Son",
+      "postalCode": "58130",
+      "addressCountry": "TH"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 19.3590848,
+      "longitude": 98.4486576
+    },
+    "priceRange": "฿1,200-3,500 THB",
+    "checkinTime": "14:00",
+    "checkoutTime": "11:00",
+    "petsAllowed": false,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.6",
+      "reviewCount": "230",
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Private bathroom", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free high-speed WiFi", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Natural spring-fed swimming pool", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Herbal steam sauna", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "On-site restaurant", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free on-site parking", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Private bungalow accommodations", "value": true }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/pairadise.resort/",
+      "https://pairadise.lodgify.com"
+    ],
+    "hasMap": "https://maps.google.com/?q=Pairadise+Resort+Pai"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#rooms">Skip to rooms</a>
+
+  <!-- ============================================================
+       1. STICKY HEADER
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Pairadise Resort home">
+        <!-- REPLACE: brand logo at assets/pairadise-wordmark.png (wordmark already includes the name, so no text beside it) -->
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="brand-logo" />
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="register-interest.html">Retreats</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="happenings.html">Happenings</a></li>
+        </ul>
+      </nav>
+
+      <!-- REPLACE: booking link → currently Lodgify -->
+      <a class="btn btn-primary header-cta" href="#book-now">Book Now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         2. HERO
+         ============================================================ -->
+    <section class="hero">
+      <!-- REPLACE: hero background image at assets/hero.jpg -->
+      <div class="hero-bg" role="img" aria-label="Pairadise Resort gardens and bungalows in Pai"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-location">
+          <span class="hero-location-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 22s7-7.58 7-13A7 7 0 0 0 5 9c0 5.42 7 13 7 13Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </span>
+          <p class="eyebrow hero-eyebrow">Pai &middot; Mae Hong Son &middot; Thailand</p>
+        </div>
+        <h1>Peaceful bungalows in Pai, surrounded by water, mountains, and garden&nbsp;calm</h1>
+        <p class="hero-sub">Stay close to Pai walking street while sleeping in a quiet natural&nbsp;retreat.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#rooms">Check Rooms &amp; Availability</a>
+          <!-- REPLACE: WhatsApp number in link below (wa.me/<number>) -->
+          <a class="btn btn-ghost btn-lg" href="https://wa.me/66838755379" target="_blank" rel="noopener noreferrer">
+            Message us on WhatsApp
+          </a>
+        </div>
+
+        <ul class="trust-notes" aria-label="What makes Pairadise special">
+          <li>Private bungalows</li>
+          <li>Natural mountain water pool</li>
+          <li>Steam sauna</li>
+          <li>10-15 min walk to town</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2b. VIDEO
+         ============================================================ -->
+    <section class="section hero-video-section">
+      <div class="container">
+        <!-- REPLACE: YouTube video: swap the embed ID (JH7DWVd5GgA) and start time (start=37) to change the clip -->
+        <div class="hero-video">
+          <iframe
+            src="https://www.youtube.com/embed/JH7DWVd5GgA?start=37"
+            title="Pairadise Resort, Pai"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. QUICK ROOM FINDER
+         ============================================================ -->
+    <section class="section" id="rooms">
+      <div class="container">
+        <div class="section-head">
+          <h2>Find your bungalow</h2>
+          <p class="section-lede">Every room is its own private bungalow with AC, a private bathroom, and high-speed WiFi. Browse all 15 rooms and book directly on our availability page.</p>
+        </div>
+
+        <!-- ============================================================
+             ROOM PHOTO GALLERY
+             Desktop: hover to scroll sideways through all 8 photos,
+             4 visible at a time, like a ticker. Stops when the mouse
+             leaves. Mobile/tablet: plain static grid (see CSS), no
+             scrolling.
+             The .room-photo-dup images are an exact repeat of the 8
+             above them, used only to make the desktop loop seamless.
+             They're hidden on mobile and hidden from screen readers.
+             Uses the existing assets/room-01.jpg .. room-16.jpg files
+             (unit 13 skipped, same as the original room listing).
+             Swap any src to feature different units or photos.
+             ============================================================ -->
+        <div class="room-photo-ticker">
+          <div class="room-photo-track">
+            <img class="room-photo" src="assets/room-01.jpg" alt="Pond View Superior bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-07.jpg" alt="Garden View Superior bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-09.jpg" alt="Garden View Superior LUX bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-10.jpg" alt="Pond and garden view at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-11.jpg" alt="Pond View Superior LUX bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-06.jpg" alt="Pond View Superior bungalow interior at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-16.jpg" alt="Pond View Superior LUX bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo" src="assets/room-08.jpg" alt="Garden View Superior bungalow at Pairadise Resort" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-01.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-07.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-09.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-10.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-11.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-06.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-16.jpg" alt="" aria-hidden="true" loading="lazy" />
+            <img class="room-photo room-photo-dup" src="assets/room-08.jpg" alt="" aria-hidden="true" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- ============================================================
+             BOOK NOW CARD: replaces individual room cards.
+             All rooms/availability are handled on Lodgify.
+             REPLACE: booking link inside the search form action below,
+             if the Lodgify URL ever changes.
+             ============================================================ -->
+        <div class="card booking-cta" id="book-now">
+          <div class="booking-cta-text">
+            <h3>15 private bungalows, one place to check them all</h3>
+            <p>Pond view, garden view, and family studio options, each with AC, a private bathroom, and high-speed WiFi. See real-time availability, photos, and rates for every room on our booking page.</p>
+          </div>
+
+          <div class="search-widget-title-wrap">
+            <p class="search-widget-title">Check Availability &amp; Book Now</p>
+          </div>
+
+          <!-- ============================================================
+               AVAILABILITY SEARCH WIDGET
+               Submits guests straight to the Lodgify all-properties search
+               (confirmed working: adults/children/infants/pets params match
+               pairadise.lodgify.com's own search results URL).
+               NOTE: Lodgify's date picker on their all-properties page runs
+               as a client-side app, so check-in/check-out here are passed
+               along but may not pre-fill the date fields on their end. For
+               a fully native, pixel-matched widget with working date
+               filtering, generate the official embed snippet from your
+               Lodgify dashboard: Websites -> Add To Website -> Search Box,
+               and swap it in for the form block below.
+               ============================================================ -->
+          <form class="search-widget" action="https://pairadise.lodgify.com/en/all-properties/" method="get" target="_blank" aria-label="Search availability">
+            <div class="search-field">
+              <label for="search-checkin">Check-in</label>
+              <input type="date" id="search-checkin" name="checkin" />
+            </div>
+            <div class="search-field">
+              <label for="search-checkout">Check-out</label>
+              <input type="date" id="search-checkout" name="checkout" />
+            </div>
+            <div class="search-field search-field-guests">
+              <label for="search-guests">Guests</label>
+              <input type="number" id="search-guests" name="adults" min="1" max="8" value="2" />
+            </div>
+            <input type="hidden" name="children" value="0" />
+            <input type="hidden" name="infants" value="0" />
+            <input type="hidden" name="pets" value="0" />
+            <button type="submit" class="btn btn-primary search-submit">Search</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. AMENITIES
+         ============================================================ -->
+    <section class="section section-forest" id="amenities">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow eyebrow-gold">A gentle Pai retreat</p>
+          <h2>More than a room</h2>
+          <p class="section-lede section-lede-light">Small touches that make a stay feel restful, on-site and steps from your door.</p>
+        </div>
+
+        <div class="amenity-grid">
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#9832;</span>
+            <h3>Acoustic Herbal Steam Sauna</h3>
+            <p>Unwind in our herbal steam room: warm, fragrant, and quietly restorative.</p>
+          </article>
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#9851;</span>
+            <h3>Natural mountain water pool</h3>
+            <p>Cool off in a pool fed by fresh mountain water, framed by garden and sky.</p>
+            <ul class="chips" style="margin-top:12px;"><li>No Chlorine</li></ul>
+          </article>
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#10047;</span>
+            <h3>Massage spa on site</h3>
+            <p>Book a traditional Thai or oil massage without ever leaving the grounds.</p>
+          </article>
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#9834;</span>
+            <h3>Retreat &amp; dance space</h3>
+            <p>An open studio for movement, sound, yoga, and gatherings throughout the year.</p>
+          </article>
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#9962;</span>
+            <h3>Terrace View Restaurant</h3>
+            <p>Slow breakfasts and easy meals with a view over the gardens and hills.</p>
+          </article>
+          <article class="amenity-card">
+            <span class="amenity-icon" aria-hidden="true">&#127807;</span>
+            <h3>Garden, pond &amp; sunset corners</h3>
+            <p>Quiet places to read, rest, or watch the day soften into evening.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURE STRIP: Steam Sauna
+         ============================================================ -->
+    <section class="section section-sand feature-strip" id="sauna" aria-labelledby="sauna-title">
+      <div class="container feature-inner">
+        <!-- REPLACE: assets/sauna.jpg -->
+        <div class="feature-img" style="background-image:url('assets/sauna.jpg')" role="img" aria-label="Acoustic Herbal Steam Sauna at Pairadise Resort"></div>
+        <div class="feature-text">
+          <p class="eyebrow">Signature experience</p>
+          <h2 id="sauna-title">Acoustic Herbal Steam Sauna</h2>
+          <p>Breathe in fragrant herbal steam while soft acoustic sound settles your mind. It's our favourite way to unwind after a day exploring Pai: warm, quiet, and deeply restful.</p>
+          <p>Open to all guests during your stay, just a few steps from your bungalow.</p>
+          <!-- REPLACE: WhatsApp number -->
+          <a class="btn btn-primary" href="https://wa.me/66838755379" target="_blank" rel="noopener noreferrer">Ask us about sauna times</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. WHY GUESTS LOVE PAIRADISE (reviews)
+         ============================================================ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Kind words</p>
+          <h2>Why guests love Pairadise</h2>
+          <p class="section-lede">Rated 4.6 out of 5 from over 230 Google reviews.</p>
+        </div>
+
+        <div class="review-grid">
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>About a 15-minute walk from town, so it's peaceful without being cut off. The views from the on-site cafe are stunning, and there's a fish pond to feed plus a spring-fed pool. Staff even decorated our room for a late check-in, a lovely touch.</blockquote>
+            <figcaption>Lucy G. &middot; Google review, Nov 2025</figcaption>
+          </figure>
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>Recommended by a local friend, and every detail lived up to it. The room was spotless and cozy, the staff greeted us warmly each morning, and arranging a motorbike took minutes. The natural pool and the views made it hard to leave.</blockquote>
+            <figcaption>Tom G. &middot; Google review, Dec 2025</figcaption>
+          </figure>
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>This felt less like a hotel stay and more like a personal development retreat. The team went out of their way with small touches, extra shelving, a heater for early yoga mornings, fresh ginger tea always on hand. Every cabin looks out over a lake full of fish, oriented perfectly for sunset.</blockquote>
+            <figcaption>Rotem Z. &middot; Google review, Dec 2025</figcaption>
+          </figure>
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <blockquote>Pai itself felt loud and crowded at first, but moving here changed that completely. The grounds are beautifully designed, with lovely terrace views at breakfast and sunset, and the little welcome touches were a nice surprise.</blockquote>
+            <figcaption>C. R. &middot; Google review, Jan 2026</figcaption>
+          </figure>
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>A beautiful, thoughtfully decorated bungalow with stunning rural views and a lovely bathroom. The staff were wonderful and the breakfast was excellent. It feels wonderfully quiet and relaxing, yet still close enough to Pai to enjoy both.</blockquote>
+            <figcaption>James W. &middot; Google review, Jan 2026</figcaption>
+          </figure>
+          <figure class="card review-card">
+            <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>A charming spot right on the edge of Pai Valley, overlooking a natural lake. The bungalows are spacious with gold-leaf lotus murals and terraces built for a hammock. WiFi coverage across the resort held up well throughout our stay.</blockquote>
+            <figcaption>Ewelina S. &middot; Google review, Aug 2025</figcaption>
+          </figure>
+        </div>
+
+        <p class="review-source-link">
+          <a href="https://www.google.com/maps/place/@19.359085,98.448658,17z/data=!4m10!3m9!1s0x30da803034c4b1a5:0xb52c983ed6b964e!5m2!4m1!1i2!8m2!3d19.359085!4d98.448658!9m1!1b1" target="_blank" rel="noopener noreferrer">Read all reviews on Google &rarr;</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. LOCATION
+         ============================================================ -->
+    <section class="section section-sand" id="location">
+      <div class="container location-inner">
+        <div class="location-text">
+          <p class="eyebrow">Where you'll be</p>
+          <h2>Quiet, but close to everything</h2>
+          <p>Pairadise sits in Baan Mae Yen, just outside the heart of Pai. You're tucked into gardens, mountain views, and natural water, yet only a <strong>10-15 minute walk</strong> or a short scooter ride to Pai walking street, cafes, and night market.</p>
+          <p>It's the best of both: peaceful sleep at night, and the buzz of town whenever you want it.</p>
+          <div class="location-actions">
+            <!-- REPLACE: Google Maps link with your resort's place URL -->
+            <a class="btn btn-primary" href="https://maps.google.com/?q=Pairadise+Resort+Pai" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+            <!-- REPLACE: Apple Maps link with your resort's place URL -->
+            <a class="btn btn-soft" href="https://maps.apple.com/?q=Pairadise+Resort+Pai" target="_blank" rel="noopener noreferrer">Open in Apple Maps</a>
+          </div>
+        </div>
+        <!-- REPLACE: assets/pai-map.png (illustrated map of Pai landmarks) -->
+        <div class="location-img" style="background-image:url('assets/pai-map.png')" role="img" aria-label="Illustrated map of Pai showing Pairadise Resort alongside nearby landmarks: Yun Lai Viewpoint, Mor Paeng Waterfall, Santichon Village, and the White Buddha"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. FAQ PREVIEW (accordion)
+         ============================================================ -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <p class="eyebrow">Good to know</p>
+          <h2>Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>What time is check-in and check-out?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Check-in is from 2:00 PM and check-out is by 11:00 AM. Early check-in or late check-out may be possible on request. Just message us.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is WiFi available?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, high-speed WiFi is included free in every room and across the resort grounds.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do rooms have AC?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes. Every bungalow and room has air conditioning, along with a private bathroom.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Is there parking?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, free on-site parking is available for cars and scooters.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Do you offer breakfast or food?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer">
+              <p>Our Terrace View Restaurant serves breakfast and light meals with a view over the gardens. There are also many cafes and restaurants a short walk away in Pai.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       8. FOOTER / CONTACT
+       ============================================================ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="footer-logo" />
+        <p class="footer-tag">Peaceful bungalows in Pai, surrounded by water, mountains, and garden calm.</p>
+        <!-- REPLACE: WhatsApp number -->
+        <a class="btn btn-primary" href="https://wa.me/66838755379" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li><a href="tel:+66838755379">+66-83-875-5379</a> <span class="muted">(outside Thailand)</span></li>
+          <li><a href="tel:0838755379">083-875-5379</a> <span class="muted">(inside Thailand)</span></li>
+          <li><a href="mailto:management.pairadise@gmail.com">management.pairadise@gmail.com</a></li>
+        </ul>
+        <address class="footer-address">
+          98 Moo 1, Baan Mae Yen,<br />
+          Mae Hee, Pai, Mae Hong Son, 58130
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-nav">
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <!-- REPLACE: booking link → Lodgify -->
+          <li><a href="https://pairadise.lodgify.com" target="_blank" rel="noopener noreferrer">Book Now</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="container footer-links">
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/sPkQn3jfHHbMvxtm8" target="_blank" rel="noopener noreferrer">📍 Location</a>
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/kFynA8NW3NiVCLh39" target="_blank" rel="noopener noreferrer">♨️ Herbal Steam Sauna &amp; Natural Pool</a>
+      <a class="btn btn-soft" href="https://www.instagram.com/pairadise.resort/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      <a class="btn btn-soft" href="tel:+66838755379">📞 +66 83 875 5379</a>
+      <a class="btn btn-soft" href="mailto:management@hummingbirdhabit.com">📧 Email</a>
+    </div>
+
+    <div class="footer-bar">
+      <p>Pairadise Resort, Pai, Thailand &middot; <a href="privacy-policy.html" style="color:inherit;text-decoration:underline;">Privacy &amp; Cookie Policy</a> &middot; <button type="button" onclick="PairadiseCookieConsent.open()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;">Cookie Settings</button></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="cookie-consent.js" defer></script>
+  <script src="whatsapp-widget.js" defer></script>
+</body>
+</html>

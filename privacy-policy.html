@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy &amp; Cookie Policy | Pairadise Resort</title>
+  <meta name="description" content="How Pairadise Resort handles your data and which cookies this website uses." />
+
+  <link rel="icon" type="image/png" href="assets/pairadise-logo.png" />
+
+  <!-- Google Fonts: Playfair Display (headings), Spectral (body), Montserrat (UI), Dancing Script (header nav accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ============================================================
+       Layout rules for the floating header (unified with the rest
+       of the site). Not covered by styles.css, so it's inlined here.
+       ============================================================ -->
+  <style>
+    :root {
+      --header-h: 92px;
+      --header-gap: 16px;
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 78px; --header-gap: 12px; }
+    }
+
+    body {
+      padding-top: calc(var(--header-h) + var(--header-gap));
+    }
+
+    .site-header {
+      position: fixed;
+      top: var(--header-gap);
+      left: var(--header-gap);
+      right: var(--header-gap);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 32px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 52px;
+      width: auto;
+    }
+    @media (max-width: 640px) {
+      .brand-logo { height: 42px; }
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .nav-list a {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #2b2b2b;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-list a:hover {
+      color: #9c7c46;
+    }
+
+    .header-cta {
+      background: #1c1c1c !important;
+      color: #fff !important;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: none;
+    }
+    .header-cta:hover {
+      background: #3a3a3a !important;
+    }
+
+    .menu-toggle .menu-bar {
+      background: #2b2b2b;
+    }
+
+    /* ============================================================
+       POLICY CONTENT
+       ============================================================ */
+    .policy-updated {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+    .policy-block { margin-bottom: 36px; }
+    .policy-block h2 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+    .policy-block p { margin-bottom: 14px; line-height: 1.7; }
+    .policy-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    .policy-table th,
+    .policy-table td {
+      text-align: left;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .policy-table th {
+      background: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .policy-note {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#policy">Skip to policy</a>
+
+  <!-- ============================================================
+       1. STICKY HEADER
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Pairadise Resort home">
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="brand-logo" />
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#amenities">Amenities</a></li>
+          <li><a href="register-interest.html">Retreats</a></li>
+          <li><a href="index.html#location">Location</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="happenings.html">Happenings</a></li>
+        </ul>
+      </nav>
+
+      <a class="btn btn-primary header-cta" href="index.html#book-now">Book Now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="policy">
+      <div class="container container-narrow">
+
+        <div class="section-head">
+          <p class="eyebrow eyebrow-gold">Good to know</p>
+          <h2>Privacy &amp; Cookie Policy</h2>
+        </div>
+
+        <p class="policy-updated">Last updated: July 31, 2026</p>
+
+        <div class="policy-block">
+          <h2>What this page covers</h2>
+          <p>This page explains what data pairadise-resort.github.io collects, what cookies this website uses, and how you can control them. It's written in plain language rather than dense legal text, but it's meant to reflect how the site actually works.</p>
+        </div>
+
+        <div class="policy-block">
+          <h2>Cookies we use</h2>
+          <p>We keep this to a minimum. Here's everything that can set a cookie or store data in your browser when you visit:</p>
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th>What</th>
+                <th>Purpose</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cookie consent choice</td>
+                <td>Remembers whether you accepted or declined non-essential cookies, so we don't ask you every visit.</td>
+                <td>Necessary</td>
+              </tr>
+              <tr>
+                <td>YouTube embedded video</td>
+                <td>The video on our homepage is hosted by YouTube (Google). Loading it may set YouTube/Google cookies, whether or not you press play.</td>
+                <td>Functional / third-party</td>
+              </tr>
+              <tr>
+                <td>Google Fonts</td>
+                <td>We load some typefaces from Google Fonts. This does not set cookies, but your browser does make a request to Google's servers to fetch them, which exposes your IP address to Google in the same way any external resource would.</td>
+                <td>Functional / third-party</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>We do not currently use analytics (like Google Analytics), advertising cookies, or tracking pixels. If that changes, we'll update this table and, where required, ask for your consent before anything loads.</p>
+        </div>
+
+        <div class="policy-block">
+          <h2>Your choices</h2>
+          <p>When you first visit, a banner lets you choose <strong>Accept All</strong> or <strong>Necessary Only</strong>. You can change your mind at any time using the "Cookie Settings" link in the footer of any page.</p>
+          <p>You can also block or delete cookies directly through your browser's settings. Blocking necessary cookies may affect how parts of the site work, such as remembering your cookie preference itself.</p>
+        </div>
+
+        <div class="policy-block">
+          <h2>Other data we collect</h2>
+          <p>If you fill out our "Register Your Interest" form, we collect your name, email, and whatever else you choose to share, so we can contact you about retreats and gatherings. We don't sell or share this information with third parties for marketing purposes.</p>
+          <p>If you message us directly (WhatsApp, phone, or email), we use that information only to respond to you and manage your booking or enquiry.</p>
+        </div>
+
+        <div class="policy-block">
+          <h2>Contact us about your data</h2>
+          <p>For any questions, or to request a copy or deletion of your data, reach us at <a href="mailto:management.pairadise@gmail.com">management.pairadise@gmail.com</a> or via the contact details in the footer below.</p>
+        </div>
+
+        <div class="policy-note">
+          This policy is intended as a clear, good-faith summary of our data practices, not a substitute for legal advice. Depending on where our guests are visiting from, additional region-specific disclosures (for example under EU/UK GDPR or Thailand's PDPA) may apply, and we'd recommend a professional legal review before relying on this page as a complete compliance document.
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER / CONTACT
+       ============================================================ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="footer-logo" />
+        <p class="footer-tag">Peaceful bungalows in Pai, surrounded by water, mountains, and garden calm.</p>
+        <a class="btn btn-primary" href="https://wa.me/66838755379" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li><a href="tel:+66838755379">+66-83-875-5379</a> <span class="muted">(outside Thailand)</span></li>
+          <li><a href="tel:0838755379">083-875-5379</a> <span class="muted">(inside Thailand)</span></li>
+          <li><a href="mailto:management.pairadise@gmail.com">management.pairadise@gmail.com</a></li>
+        </ul>
+        <address class="footer-address">
+          98 Moo 1, Baan Mae Yen,<br />
+          Mae Hee, Pai, Mae Hong Son, 58130
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#amenities">Amenities</a></li>
+          <li><a href="index.html#location">Location</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#book-now">Book Now</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="container footer-links">
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/sPkQn3jfHHbMvxtm8" target="_blank" rel="noopener noreferrer">📍 Location</a>
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/kFynA8NW3NiVCLh39" target="_blank" rel="noopener noreferrer">♨️ Herbal Steam Sauna &amp; Natural Pool</a>
+      <a class="btn btn-soft" href="https://www.instagram.com/pairadise.resort/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      <a class="btn btn-soft" href="tel:+66838755379">📞 +66 83 875 5379</a>
+      <a class="btn btn-soft" href="mailto:management@hummingbirdhabit.com">📧 Email</a>
+    </div>
+
+    <div class="footer-bar">
+      <p>Pairadise Resort, Pai, Thailand &middot; <a href="privacy-policy.html" style="color:inherit;text-decoration:underline;">Privacy &amp; Cookie Policy</a> &middot; <button type="button" onclick="PairadiseCookieConsent.open()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;">Cookie Settings</button></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="cookie-consent.js" defer></script>
+  <script src="whatsapp-widget.js" defer></script>
+</body>
+</html>
