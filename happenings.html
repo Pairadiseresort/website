@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happenings | Pairadise Resort</title>
-  <meta name="description" content="What's on this month at Pairadise Resort in Pai: Sunday Vegan Brunch with a live music jam, our Full Moon Gathering with bonfire and music, and updates on our new geodesic dance hall and weaver-bird-inspired build." />
+  <meta name="description" content="What's on this month at Pairadise Resort in Pai: Sunday Vegan Brunch with a live music jam, our Full Moon Gathering with bonfire and music, events in our new Coconut Zome, and updates on our weaver-bird-inspired build." />
 
   <!-- ============================================================
        REPLACE: Favicon lives at assets/pairadise-logo.png
@@ -163,6 +163,28 @@
     .happenings-photo-grid-2 {
       grid-template-columns: repeat(2, 1fr);
     }
+
+    /* Coconut Zome feature: text beside a portrait photo on desktop,
+       photo first and stacked on mobile. */
+    .zome-feature {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: center;
+    }
+    .zome-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      box-shadow: var(--shadow-sm);
+    }
+    .zome-text .btn { margin-top: 6px; }
+    @media (max-width: 760px) {
+      .zome-feature { grid-template-columns: 1fr; gap: 24px; }
+      .zome-photo { order: -1; max-width: 360px; margin: 0 auto; }
+    }
   </style>
 </head>
 <body>
@@ -278,14 +300,33 @@
         </div>
 
         <!-- ============================================================
+             HAPPENINGS: Coconut Zome (now open)
+             Photo: assets/coconut-zome.jpg
+             REPLACE: the button link below if the program/booking
+             page address ever changes.
+             ============================================================ -->
+        <div class="about-block">
+          <div class="zome-feature">
+            <div class="zome-text">
+              <p class="eyebrow eyebrow-gold">Now open</p>
+              <h2>Coconut Zome</h2>
+              <p class="about-lead">It's finished, and it's open. The dance and workshop space we told you we were building has been inaugurated, and we're calling it the Coconut Zome.</p>
+              <p>Warm timber panels, skylights and diamond-shaped windows make it a bright, grounded room for movement. We're already hosting multiple events in the Zome, from movement classes to workshops and gatherings, and the calendar keeps growing.</p>
+              <p>See what's on and save your spot.</p>
+              <a class="btn btn-primary" href="https://claude.ai/artifact/2k5BHsP3PPF1ejHLzVKXdW" target="_blank" rel="noopener noreferrer">Check the Program &amp; Book Events</a>
+            </div>
+            <img class="zome-photo" src="assets/coconut-zome.jpg" alt="Guests practicing on yoga mats inside the Coconut Zome, a wooden dome with skylights and diamond-shaped windows" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- ============================================================
              HAPPENINGS: What We're Building
              ============================================================ -->
         <div class="about-block">
           <p class="eyebrow eyebrow-gold">Under construction</p>
           <h2>What We're Building</h2>
-          <p>We're currently building a new dance hall and workshop space: a geodesic dome designed to host movement classes, workshops, and gatherings of its own. We're excited to get it finished and open it up to guests.</p>
-          <p>Alongside it, we're working on a second structure built from natural materials, inspired by the weaver birds who've made their own community right here at the resort. Their woven, communal nests are the starting point for the design.</p>
-          <p>We're excited to share our progress as it happens. If you're curious about either build, just ask us, we're happy to set up a VR simulation so you can walk through the construction before it's finished.</p>
+          <p>The Coconut Zome is done, but we're not finished building. Next, we're working on a second structure made from natural materials, inspired by the weaver birds who've made their own community right here at the resort. Their woven, communal nests are the starting point for the design.</p>
+          <p>We're excited to share our progress as it happens. If you're curious about it, just ask us, we're happy to set up a VR simulation so you can walk through the construction before it's finished.</p>
 
           <!-- ============================================================
                PLACEHOLDER IMAGES: swap these for real construction/progress
