@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happenings | Pairadise Resort</title>
-  <meta name="description" content="What's on this month at Pairadise Resort in Pai: Sunday Vegan Brunch with a live music jam, our Full Moon Gathering with bonfire and music, events in our new Coconut Zome, and updates on our weaver-bird-inspired build." />
+  <meta name="description" content="What's on this month at Pairadise Resort in Pai: Sunday Vegan Brunch with a live music jam, our Full Moon Gathering with bonfire and music, events in our new Coconut Zome, and our January Contact Improvisation jam." />
 
   <!-- ============================================================
        REPLACE: Favicon lives at assets/pairadise-logo.png
@@ -185,6 +185,95 @@
       .zome-feature { grid-template-columns: 1fr; gap: 24px; }
       .zome-photo { order: -1; max-width: 360px; margin: 0 auto; }
     }
+
+    /* Featured upcoming event: full-width deep brown band so it stands
+       apart from the lighter happenings below. */
+    .feature-event {
+      background: var(--forest-deep);
+      color: #F6EBDD;
+      padding: clamp(48px, 8vw, 88px) 0;
+      margin: 24px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-event::before {
+      content: '';
+      position: absolute;
+      right: -140px;
+      top: -140px;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      border: 36px solid rgba(253, 129, 57, 0.28);
+      pointer-events: none;
+    }
+    .feature-event-inner {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: clamp(32px, 6vw, 72px);
+      align-items: center;
+    }
+    .feature-badge {
+      display: inline-block;
+      margin: 0 0 16px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: var(--on-orange);
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .feature-event h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: #fff;
+      margin: 0 0 16px;
+    }
+    .feature-event p {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #EBDCC9;
+      margin: 0 0 18px;
+      max-width: 540px;
+    }
+    .feature-facts {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .feature-facts li {
+      padding: 8px 16px;
+      border: 1px solid rgba(246, 235, 221, 0.35);
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: #fff;
+    }
+    .feature-poster {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transform: rotate(2deg);
+    }
+    @media (max-width: 860px) {
+      .feature-event-inner { grid-template-columns: 1fr; }
+      .feature-poster { order: -1; max-width: 300px; margin: 0 auto; transform: none; }
+      .feature-event-text { text-align: center; }
+      .feature-event p { margin-left: auto; margin-right: auto; }
+      .feature-facts { justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -235,7 +324,29 @@
       <div class="container container-narrow">
         <p class="eyebrow eyebrow-gold">This month at Pairadise</p>
         <h1>Happenings</h1>
-        <p class="about-status-note">Pairadise is more than a place to sleep, it's a place to gather. Here's what's on this month, from Sunday brunch to full moon nights, plus a look at what we're building next.</p>
+        <p class="about-status-note">Pairadise is more than a place to sleep, it's a place to gather. Here's what's on this month, from Sunday brunch to full moon nights, plus our upcoming dance jam in January.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURED EVENT: Contact Improvisation 3 Week Long Jam
+         Links to events.html (not in the main menu).
+         Poster: assets/events-long-dance-poster.jpg
+         ============================================================ -->
+    <section class="feature-event" id="january-jam">
+      <div class="container feature-event-inner">
+        <div class="feature-event-text">
+          <p class="feature-badge">Coming up &middot; January 2027</p>
+          <h2>Contact Improvisation 3 Week Long Jam</h2>
+          <p>Three weeks of deep dance in an intimate setting, with live music, silence, and a phone-free space held together by the group. For experienced Contact Improvisation practitioners.</p>
+          <ul class="feature-facts">
+            <li>Jan 3&ndash;22, 2027</li>
+            <li>5 days a week, 3 hours a day</li>
+            <li>From &euro;60 per week</li>
+          </ul>
+          <a class="btn btn-primary btn-lg" href="events.html">Learn more</a>
+        </div>
+        <img class="feature-poster" src="assets/events-long-dance-poster.jpg" width="960" height="1392" alt="Poster for Long Dance, a 3-week contact improvisation jam in Pai, Thailand, January 2027" loading="lazy" />
       </div>
     </section>
 
@@ -316,28 +427,6 @@
               <a class="btn btn-primary" href="https://claude.ai/artifact/2k5BHsP3PPF1ejHLzVKXdW" target="_blank" rel="noopener noreferrer">Check the Program &amp; Book Events</a>
             </div>
             <img class="zome-photo" src="assets/coconut-zome.jpg" alt="Guests practicing on yoga mats inside the Coconut Zome, a wooden dome with skylights and diamond-shaped windows" loading="lazy" />
-          </div>
-        </div>
-
-        <!-- ============================================================
-             HAPPENINGS: What We're Building
-             ============================================================ -->
-        <div class="about-block">
-          <p class="eyebrow eyebrow-gold">Under construction</p>
-          <h2>What We're Building</h2>
-          <p>The Coconut Zome is done, but we're not finished building. Next, we're working on a second structure made from natural materials, inspired by the weaver birds who've made their own community right here at the resort. Their woven, communal nests are the starting point for the design.</p>
-          <p>We're excited to share our progress as it happens. If you're curious about it, just ask us, we're happy to set up a VR simulation so you can walk through the construction before it's finished.</p>
-
-          <!-- ============================================================
-               PLACEHOLDER IMAGES: swap these for real construction/progress
-               photos once you have them. Currently styled placeholder
-               boxes, not broken image links.
-               ============================================================ -->
-          <div class="happenings-photo-grid">
-            <img class="happenings-photo" src="assets/happenings-building-01.jpg" alt="Progress photo: what we're building at Pairadise Resort" loading="lazy" />
-            <img class="happenings-photo" src="assets/happenings-building-02.jpg" alt="Progress photo: what we're building at Pairadise Resort" loading="lazy" />
-            <img class="happenings-photo" src="assets/happenings-building-03.jpg" alt="Progress photo: what we're building at Pairadise Resort" loading="lazy" />
-            <img class="happenings-photo" src="assets/happenings-building-04.jpg" alt="Progress photo: what we're building at Pairadise Resort" loading="lazy" />
           </div>
         </div>
 
