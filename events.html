@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Improvisation 3 Week Long Jam | Pairadise Resort</title>
+  <meta name="description" content="A 3-week Contact Improvisation focused Jam in Pai, Thailand, January 3-22, 2027. For experienced practitioners: live music, silence, and a phone-free dance space. Prices, schedule, and how to apply." />
+
+  <!-- ============================================================
+       REPLACE: Favicon lives at assets/pairadise-logo.png
+       ============================================================ -->
+  <link rel="icon" type="image/png" href="assets/pairadise-logo.png" />
+
+  <!-- Google Fonts: Playfair Display (headings), Spectral (body), Montserrat (UI), Dancing Script (header nav accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Spectral:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- ============================================================
+       Layout rules for the floating header (unified with index.html,
+       about.html, team.html) and the Happenings hero/photo grids.
+       Not covered by styles.css, so it's inlined here. Feel free
+       to move this into styles.css instead.
+       ============================================================ -->
+  <style>
+    :root {
+      --header-h: 92px;
+      --header-gap: 16px;
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 78px; --header-gap: 12px; }
+    }
+
+    body {
+      padding-top: calc(var(--header-h) + var(--header-gap));
+    }
+
+    .site-header {
+      position: fixed;
+      top: var(--header-gap);
+      left: var(--header-gap);
+      right: var(--header-gap);
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.15);
+      z-index: 1000;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 32px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 52px;
+      width: auto;
+    }
+    @media (max-width: 640px) {
+      .brand-logo { height: 42px; }
+    }
+
+    .nav-list {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+    .nav-list a {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #2b2b2b;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-list a:hover {
+      color: #9c7c46;
+    }
+
+    .header-cta {
+      background: #1c1c1c !important;
+      color: #fff !important;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 12px 26px;
+      border-radius: 999px;
+      white-space: nowrap;
+      border: none;
+    }
+    .header-cta:hover {
+      background: #3a3a3a !important;
+    }
+
+    .menu-toggle .menu-bar {
+      background: #2b2b2b;
+    }
+
+
+    /* ============================================================
+       EVENTS PAGE (Contact Improvisation Long Jam)
+       Not linked from the menu on purpose. Uses the site's shared
+       color variables from styles.css (--forest, --forest-text, etc.).
+       ============================================================ */
+    .event-hero {
+      text-align: center;
+      padding-top: 56px;
+      padding-bottom: 8px;
+    }
+    .event-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 600;
+      line-height: 1.12;
+      max-width: 780px;
+      margin: 10px auto 22px;
+    }
+    .event-hero .chips { justify-content: center; margin-bottom: 28px; }
+    .nowrap { white-space: nowrap; }
+    .event-actions-end { margin-top: 28px; }
+    .event-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .event-hero .event-actions { justify-content: center; }
+
+    .event-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 380px) 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .event-poster {
+      position: sticky;
+      top: calc(var(--header-h) + var(--header-gap) + 24px);
+    }
+    .event-poster img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .event-block { margin-bottom: 48px; }
+    .event-block h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin: 0 0 20px;
+    }
+    .event-block h2::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 3px;
+      background: var(--forest);
+      margin-top: 14px;
+    }
+    .event-block h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 28px 0 12px;
+    }
+
+    .event-facts { margin: 0; }
+    .event-facts > div {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+    .event-facts > div:last-child { border-bottom: 1px solid var(--line); }
+    .event-facts dt {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-text);
+      padding-top: 4px;
+    }
+    .event-facts dd {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--forest);
+      border-radius: var(--radius-sm);
+      padding: 20px 18px;
+    }
+    .price-term {
+      margin: 0 0 6px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .price-amount {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--forest-text);
+    }
+    .price-per {
+      margin: 6px 0 0;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+    .event-aside {
+      margin: 16px 0 0;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+    .event-aside a { color: var(--forest-text); text-decoration: underline; }
+
+    .when-range {
+      margin: 0 0 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+    .week-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .week-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .week-name {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-text);
+    }
+    .week-dates { font-family: var(--font-body); font-size: 1.05rem; color: var(--ink); }
+    .event-rhythm {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .jam-days {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .jam-days li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .jam-day {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-text);
+    }
+    .jam-time { font-family: var(--font-body); font-size: 1.05rem; color: var(--ink); }
+
+    .event-note {
+      margin: 0 0 18px;
+      padding: 20px 22px;
+      background: var(--cream-card);
+      border-left: 4px solid var(--forest);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .event-note-soft { border-left-color: var(--gold); }
+    .event-note-label {
+      margin: 0 0 8px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest-text);
+    }
+    .event-note p:not(.event-note-label) {
+      margin: 0 0 12px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+    .event-note p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 900px) {
+      .event-layout { grid-template-columns: 1fr; gap: 36px; }
+      .event-poster { position: static; max-width: 420px; margin: 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .price-grid { grid-template-columns: 1fr; }
+      .event-facts > div { grid-template-columns: 1fr; gap: 4px; }
+      .week-list li, .jam-days li { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#event-details">Skip to event details</a>
+
+  <!-- ============================================================
+       1. STICKY HEADER
+       ============================================================ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Pairadise Resort home">
+        <!-- REPLACE: brand logo at assets/pairadise-wordmark.png (wordmark already includes the name, so no text beside it) -->
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="brand-logo" />
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#amenities">Amenities</a></li>
+          <li><a href="register-interest.html">Retreats</a></li>
+          <li><a href="index.html#location">Location</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="happenings.html">Happenings</a></li>
+        </ul>
+      </nav>
+
+      <!-- REPLACE: booking link, currently the search widget on index.html -->
+      <a class="btn btn-primary header-cta" href="index.html#book-now">Book Now</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ============================================================
+         EVENT HERO
+         ============================================================ -->
+    <section class="section event-hero">
+      <div class="container container-narrow">
+        <p class="eyebrow eyebrow-gold">Dance event &middot; Pai, Thailand &middot; January 2027</p>
+        <h1>Contact Improvisation 3 Week Long Jam</h1>
+        <ul class="chips" aria-label="Event at a glance">
+          <li>Jan 3&ndash;22, 2027</li>
+          <li>Pai, Thailand</li>
+          <li>5 days a week, 3 hours a day</li>
+          <li>Group of <span class="nowrap">35&ndash;40</span></li>
+        </ul>
+        <!-- ============================================================
+             APPLICATION BUTTON (1 of 2 on this page)
+             REPLACE: the href below with your application form link.
+             Until then it opens a WhatsApp chat with a pre-filled
+             "I'd like to apply" message, so the button is never dead.
+             ============================================================ -->
+        <div class="event-actions">
+          <a class="btn btn-primary btn-lg" href="https://wa.me/66838755379?text=Hi%21%20I%27d%20like%20to%20apply%20for%20the%20Contact%20Improvisation%203%20Week%20Long%20Jam%20%28January%203-22%2C%202027%29." target="_blank" rel="noopener noreferrer">Apply for the Jam</a>
+          <a class="btn btn-soft btn-lg" href="#event-details">See the details</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EVENT DETAILS
+         Poster image: assets/events-long-dance-poster.jpg
+         ============================================================ -->
+    <section class="section" id="event-details">
+      <div class="container event-layout">
+
+        <aside class="event-poster">
+          <img src="assets/events-long-dance-poster.jpg" width="960" height="1392" alt="Event poster for Long Dance, a 3-week contact improvisation jam in Pai, Thailand in January 2027, showing two dancers in a balanced lift" loading="lazy" />
+        </aside>
+
+        <div class="event-content">
+
+          <div class="event-block">
+            <h2>Event Description</h2>
+            <dl class="event-facts">
+              <div><dt>What?</dt><dd>A 3-week Contact Improvisation focused Jam in Pai.</dd></div>
+              <div><dt>Who?</dt><dd>Experienced Contact Improvisation practitioners.</dd></div>
+              <div><dt>Why?</dt><dd>To gather and dive deep into dance in an intimate setting, accompanied by live music, silence, and collective holding of the space (a phone-free dance space).</dd></div>
+            </dl>
+          </div>
+
+          <div class="event-block">
+            <h2>How much?</h2>
+            <div class="price-grid">
+              <div class="price-card">
+                <p class="price-term">1 week</p>
+                <p class="price-amount">&euro;75</p>
+              </div>
+              <div class="price-card">
+                <p class="price-term">2 weeks</p>
+                <p class="price-amount">&euro;130</p>
+                <p class="price-per">&euro;65 per week</p>
+              </div>
+              <div class="price-card">
+                <p class="price-term">3 weeks</p>
+                <p class="price-amount">&euro;180</p>
+                <p class="price-per">&euro;60 per week</p>
+              </div>
+            </div>
+            <p class="event-aside">Accommodation not included, each participant is responsible for their own lodging. Looking for somewhere to stay? <a href="index.html#rooms">See our bungalows</a>.</p>
+          </div>
+
+          <div class="event-block">
+            <h2>When?</h2>
+            <p class="when-range">Jan 3&ndash;22, 2027</p>
+            <ul class="week-list">
+              <li><span class="week-name">Week 1</span><span class="week-dates">3&ndash;8 Jan 2027</span></li>
+              <li><span class="week-name">Week 2</span><span class="week-dates">10&ndash;15 Jan 2027</span></li>
+              <li><span class="week-name">Week 3</span><span class="week-dates">17&ndash;22 Jan 2027</span></li>
+            </ul>
+            <p class="event-rhythm">5 days a week, 3 hours a day.</p>
+
+            <h3>Jam days</h3>
+            <ul class="jam-days">
+              <li><span class="jam-day">Sun</span><span class="jam-time">10:00 &ndash; 13:00</span></li>
+              <li><span class="jam-day">Mon</span><span class="jam-time">17:00 &ndash; 20:00</span></li>
+              <li><span class="jam-day">Tue</span><span class="jam-time">10:00 &ndash; 13:00</span></li>
+              <li><span class="jam-day">Thu</span><span class="jam-time">17:00 &ndash; 20:00</span></li>
+              <li><span class="jam-day">Fri</span><span class="jam-time">10:00 &ndash; 13:00</span></li>
+            </ul>
+          </div>
+
+          <aside class="event-note">
+            <p class="event-note-label">Important note</p>
+            <p>Registration requires full commitment to every day of the week(s) you sign up for. Even if you feel tired, we expect you to arrive, observe from the side, and notice what the practice invites from you that day. This is a collective journey that we are all dedicated to together.</p>
+            <p>Additionally, please note that the dance space is non-verbal and phone-free. Some sessions will be accompanied by live music, while others will take place in silence.</p>
+          </aside>
+
+          <aside class="event-note event-note-soft">
+            <p class="event-note-label">Please note</p>
+            <p>This form includes screening questions to help us curate a balanced and cohesive group of <span class="nowrap">35&ndash;40</span> participants. Final confirmation and payment link will be sent after application review.</p>
+          </aside>
+
+          <!-- APPLICATION BUTTON (2 of 2): REPLACE the first href with your application form link. -->
+          <div class="event-actions event-actions-end">
+            <a class="btn btn-primary btn-lg" href="https://wa.me/66838755379?text=Hi%21%20I%27d%20like%20to%20apply%20for%20the%20Contact%20Improvisation%203%20Week%20Long%20Jam%20%28January%203-22%2C%202027%29." target="_blank" rel="noopener noreferrer">Apply for the Jam</a>
+            <a class="btn btn-soft btn-lg" href="https://wa.me/66838755379?text=Hi%21%20I%20have%20a%20question%20about%20the%20Contact%20Improvisation%203%20Week%20Long%20Jam%20%28January%203-22%2C%202027%29." target="_blank" rel="noopener noreferrer">Ask a question</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- ============================================================
+       8. FOOTER / CONTACT
+       ============================================================ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+
+      <div class="footer-brand">
+        <img src="assets/pairadise-wordmark.png" alt="Pairadise Resort" class="footer-logo" />
+        <p class="footer-tag">Peaceful bungalows in Pai, surrounded by water, mountains, and garden calm.</p>
+        <!-- REPLACE: WhatsApp number -->
+        <a class="btn btn-primary" href="https://wa.me/66838755379" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact</h3>
+        <ul class="footer-contact">
+          <li><a href="tel:+66838755379">+66-83-875-5379</a> <span class="muted">(outside Thailand)</span></li>
+          <li><a href="tel:0838755379">083-875-5379</a> <span class="muted">(inside Thailand)</span></li>
+          <li><a href="mailto:management.pairadise@gmail.com">management.pairadise@gmail.com</a></li>
+        </ul>
+        <address class="footer-address">
+          98 Moo 1, Baan Mae Yen,<br />
+          Mae Hee, Pai, Mae Hong Son, 58130
+        </address>
+      </div>
+
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <ul class="footer-nav">
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#amenities">Amenities</a></li>
+          <li><a href="index.html#location">Location</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <!-- REPLACE: booking link → Lodgify -->
+          <li><a href="index.html#book-now">Book Now</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="container footer-links">
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/sPkQn3jfHHbMvxtm8" target="_blank" rel="noopener noreferrer">📍 Location</a>
+      <a class="btn btn-soft" href="https://maps.app.goo.gl/kFynA8NW3NiVCLh39" target="_blank" rel="noopener noreferrer">♨️ Herbal Steam Sauna &amp; Natural Pool</a>
+      <a class="btn btn-soft" href="https://www.instagram.com/pairadise.resort/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+      <a class="btn btn-soft" href="tel:+66838755379">📞 +66 83 875 5379</a>
+      <a class="btn btn-soft" href="mailto:management@hummingbirdhabit.com">📧 Email</a>
+    </div>
+
+    <div class="footer-bar">
+      <p>Pairadise Resort, Pai, Thailand &middot; <a href="privacy-policy.html" style="color:inherit;text-decoration:underline;">Privacy &amp; Cookie Policy</a> &middot; <button type="button" onclick="PairadiseCookieConsent.open()" style="background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;">Cookie Settings</button></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="cookie-consent.js" defer></script>
+  <script src="whatsapp-widget.js" defer></script>
+</body>
+</html>
